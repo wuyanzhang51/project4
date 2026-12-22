@@ -19,6 +19,8 @@
   - `preprocess_image.py`
   - `preprocess_text.py`
 - `test.py`
+- `web_app.py` — 本地网页版图文检索服务（标准库实现）
+- `web/` — **整个文件夹直接拖**（含 `index.html`、`style.css`、`app.js`）
 - `data.csv`（22.8 MB，可传)
 - `demo_data/` — **整个文件夹直接拖**（含 cases.json、reference.npz、data.csv、images/ 10 张图、restore_sources/、README.md、rebuild.py）
 
@@ -34,13 +36,13 @@
 **第一行（Commit message / "Add files via upload" 那行）：**
 
 ```
-Upload Project 4: NumPy CLIP image-text retrieval (TODO-07~09 completed)
+Add local web app: NumPy CLIP image-text retrieval UI
 ```
 
 **第二行（Extended description，可选）：**
 
 ```
-Completed text encoder (causal Transformer + EOT pooling), similarity and symmetric contrastive loss. Image encoder reused from P1. Includes README, weight-download guide and demo data; check passes 10/10 cases.
+Adds web_app.py (stdlib HTTP server) and web/ frontend for local image-text retrieval; README updated with usage.
 ```
 
 > 说明：第一行是必填的提交说明，第二行可留空；填上更利于他人理解。
@@ -48,3 +50,5 @@ Completed text encoder (causal Transformer + EOT pooling), similarity and symmet
 ## 提交后
 
 确认仓库首页能看到 `README.md` 正常渲染。若要让别人运行，需按 `GET_WEIGHTS.md` 自行获取 `openclip.npz`。
+
+网页版启动方式（权重就位后）：`python -B web_app.py`，浏览器打开终端打印的地址（默认 8765，被占用时自动换 8766）。

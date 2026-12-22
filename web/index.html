@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NumPy CLIP · 图文检索</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>NumPy CLIP · 图文检索</h1>
+        <p class="sub">输入英文或上传图片，看看模型在图库中找到了什么。</p>
+      </div>
+      <div class="status">
+        <span class="badge" id="statusBadge">正在连接本地服务…</span>
+        <button class="link-btn" id="shutdownBtn" type="button">停止服务</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 左侧：输入区 -->
+      <section class="panel control">
+        <h2>试一试</h2>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" data-mode="text" role="tab">英文文字</button>
+          <button class="tab" type="button" data-mode="image" role="tab">上传图片</button>
+        </div>
+
+        <div class="pane" id="paneText">
+          <label class="field-label" for="queryInput">英文描述或问题</label>
+          <textarea id="queryInput" rows="4" placeholder="a dog playing on the beach" spellcheck="false"></textarea>
+          <p class="hint">可以试试：<span id="hintText">What can people use to travel on water?</span></p>
+          <div class="chips" id="chips">
+            <button class="chip" type="button" data-q="a panda">熊猫</button>
+            <button class="chip" type="button" data-q="a classic car">老爷车</button>
+            <button class="chip" type="button" data-q="ice cream shop">冰淇淋店</button>
+            <button class="chip" type="button" data-q="a portrait of a woman">女性肖像</button>
+            <button class="chip" type="button" data-q="birds flying over a field">田野上的飞鸟</button>
+          </div>
+        </div>
+
+        <div class="pane hidden" id="paneImage">
+          <div class="dropzone" id="dropzone">
+            <p class="dz-title">选择图片，或拖到这里</p>
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+            <button class="file-btn" id="pickBtn" type="button">选择文件</button>
+            <p class="dz-sub" id="fileHint">PNG、JPG 等格式，最大 8 MB</p>
+            <div class="preview hidden" id="preview">
+              <img id="previewImg" alt="待检索图片预览">
+              <p class="preview-name" id="previewName"></p>
+            </div>
+          </div>
+          <p class="hint">可以上传自己的新图片，无需先放入图库。</p>
+        </div>
+
+        <div class="row">
+          <label class="field-label" for="topK">每页显示结果数</label>
+          <select id="topK">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+
+        <button class="primary" id="searchBtn" type="button">开始检索</button>
+
+        <div class="model-info">
+          <p><span>模型</span>真实预训练 OpenCLIP ViT-B/32</p>
+          <p><span>推理</span>NumPy · CPU</p>
+          <p class="fine">输出是图库图片与已有英文 caption 的检索结果，余弦相似度表示匹配程度，不表示成功率。</p>
+        </div>
+      </section>
+
+      <!-- 右侧：结果区 -->
+      <section class="panel results">
+        <div class="empty" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h3>查询结果将在这里显示</h3>
+          <p>选择一种输入方式，点击“开始检索”，页面会同时展示图片和已有英文描述。</p>
+        </div>
+
+        <div class="loading hidden" id="loadingState">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>正在检索与推理…</p>
+        </div>
+
+        <div class="results-body hidden" id="resultsBody">
+          <div class="results-head">
+            <p class="query-line" id="queryLine"></p>
+            <span class="sort-label">按相似度排序</span>
+          </div>
+          <h3 class="results-title hidden" id="resultsTitle">图片结果</h3>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">本机运行 · 上传图片在本地处理，查询结束后释放临时文件</footer>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <div class="stopped hidden" id="stopped">
+    <div class="stopped-card">
+      <h3>服务已停止</h3>
+      <p>可以在终端重新运行 <code>python web_app.py</code> 再次启动。</p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
